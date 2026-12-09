@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-red: #A81717;
+  --color-vibrant-orange: #FF7518;
+  --color-golden-yellow: #FFC928;
+  --color-cream-white: #FFF8EC;
+  --color-dark-charcoal: #191919;
+
+  --font-display: "Syne", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #191919;
+    color: #FFF8EC;
+    font-family: "DM Sans", system-ui, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #191919;
+  }
+
+  @media (pointer: fine) {
+    body.has-custom-cursor,
+    body.has-custom-cursor a,
+    body.has-custom-cursor button {
+      cursor: none;
+    }
+  }
+}
+
+/* Custom Animated Gradient Keyframes */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(3deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 16px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes borderSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-gradient-shift {
+  background-size: 220% 220%;
+  animation: gradientShift 14s ease infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Animated Conic Border for Why Choose Us cards */
+.animated-border-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.animated-border-card::before {
+  content: "";
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 220deg,
+    #FF7518 260deg,
+    #FFC928 310deg,
+    #A81717 350deg,
+    transparent 360deg
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  animation: borderSpin 5s linear infinite;
+  z-index: -2;
+}
+
+.animated-border-card:hover::before,
+.animated-border-card:focus-within::before {
+  opacity: 1;
+}
+
+.animated-border-card::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  border-radius: inherit;
+  background: #201e1c;
+  z-index: -1;
+}
+
+/* 3D Card Helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Subtle Grain Texture Overlay */
+.grain-overlay {
+  background-image: radial-gradient(rgba(255, 248, 236, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient-shift,
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-marquee,
+  .animated-border-card::before {
+    animation: none !important;
+  }
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #191919;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3430;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF7518;
+}
