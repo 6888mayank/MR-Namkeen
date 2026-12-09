@@ -106,7 +106,12 @@ export default function EnquirySection({ preselectedCategory = "" }) {
               </div>
               <div>
                 <p className="text-sm font-bold text-[#FFF8EC]">Trade & Distribution Desk</p>
-                <p className="text-xs text-[#FFF8EC]/60">+91 00000 00000 (Phone Placeholder)</p>
+                <a
+                  href="tel:+917903384141"
+                  className="text-xs text-[#FFF8EC]/70 transition-colors hover:text-[#FFC928]"
+                >
+                  +91 7903384141
+                </a>
               </div>
             </div>
 
@@ -116,9 +121,12 @@ export default function EnquirySection({ preselectedCategory = "" }) {
               </div>
               <div>
                 <p className="text-sm font-bold text-[#FFF8EC]">Corporate Email</p>
-                <p className="text-xs text-[#FFF8EC]/60">
-                  enquiries@mrnamkeenproduction.example (Email Placeholder)
-                </p>
+                <a
+                  href="mailto:mansooralam176@gmail.com"
+                  className="text-xs text-[#FFF8EC]/70 transition-colors hover:text-[#FF7518]"
+                >
+                  mansooralam176@gmail.com
+                </a>
               </div>
             </div>
           </div>

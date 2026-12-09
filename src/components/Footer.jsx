@@ -106,7 +106,7 @@ export default function Footer({ lenisInstance }) {
             </ul>
           </div>
 
-          {/* Contact Placeholders */}
+          {/* Contact Information */}
           <div className="lg:col-span-3">
             <h3 className="font-display text-xs font-extrabold uppercase tracking-[0.22em] text-[#FFC928]">
               Contact Information
@@ -118,11 +118,21 @@ export default function Footer({ lenisInstance }) {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-[#FFC928]" />
-                <span>+91 00000 00000 (Placeholder)</span>
+                <a
+                  href="tel:+917903384141"
+                  className="transition-colors hover:text-[#FFC928]"
+                >
+                  +91 7903384141
+                </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-[#FF7518]" />
-                <span>enquiries@mrnamkeenproduction.example</span>
+                <a
+                  href="mailto:mansooralam176@gmail.com"
+                  className="break-all transition-colors hover:text-[#FF7518]"
+                >
+                  mansooralam176@gmail.com
+                </a>
               </li>
             </ul>
           </div>
