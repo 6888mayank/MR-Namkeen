@@ -94,8 +94,8 @@ export default function EnquirySection({ preselectedCategory = "" }) {
               </div>
               <div>
                 <p className="text-sm font-bold text-[#FFF8EC]">Manufacturing Headquarters</p>
-                <p className="text-xs leading-relaxed text-[#FFF8EC]/60">
-                  Plot No. XX, Food Processing Industrial Area, India (Address Placeholder)
+                <p className="text-xs leading-relaxed text-[#FFF8EC]/70">
+                  Phulwari Sharif Nagar Parishad, Tola Nayatola, Patna Sadar - 801505, Bihar
                 </p>
               </div>
             </div>

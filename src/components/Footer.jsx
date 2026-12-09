@@ -114,7 +114,7 @@ export default function Footer({ lenisInstance }) {
             <ul className="mt-5 space-y-4 text-sm text-[#FFF8EC]/70">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7518]" />
-                <span>Plot No. XX, Food Processing Zone, Industrial Area, India (Placeholder)</span>
+                <span>Phulwari Sharif Nagar Parishad, Tola Nayatola, Patna Sadar - 801505, Bihar</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-[#FFC928]" />
