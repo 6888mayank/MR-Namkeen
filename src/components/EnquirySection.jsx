@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Send, CheckCircle2, Building2, Phone, Mail, Sparkles } from "lucide-react";
+import { Send, CheckCircle2, Building2, Phone, Mail, Sparkles, Loader2, AlertCircle } from "lucide-react";
 import MagneticButton from "./MagneticButton";
 import { PRODUCTS } from "../data/siteData";
+
+const TARGET_EMAIL = "mansooralam176@gmail.com";
 
 const CATEGORY_OPTIONS = [
   ...PRODUCTS.map((p) => p.name),
@@ -20,11 +22,14 @@ export default function EnquirySection({ preselectedCategory = "" }) {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   useEffect(() => {
     if (preselectedCategory) {
       setFormData((prev) => ({ ...prev, category: preselectedCategory }));
       setSubmitted(false);
+      setSubmitError("");
     }
   }, [preselectedCategory]);
 
@@ -33,9 +38,55 @@ export default function EnquirySection({ preselectedCategory = "" }) {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `Business Enquiry (${formData.category}) - ${formData.company || formData.name}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nCompany: ${formData.company}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nProduct Category: ${formData.category}\n\nMessage:\n${formData.message}`
+    );
+    return `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setSubmitError("");
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          Name: formData.name,
+          "Company Name": formData.company,
+          "Phone Number": formData.phone,
+          Email: formData.email,
+          "Product Category": formData.category,
+          Message: formData.message,
+          _subject: `New Business Enquiry - ${formData.company || formData.name}`,
+          _replyto: formData.email,
+          _template: "table",
+        }),
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success === "false" || result.success === false) {
+        throw new Error(result.message || "Unable to deliver enquiry right now.");
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err?.message ||
+          "Could not send directly. You can send via your email app below."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -155,7 +206,8 @@ export default function EnquirySection({ preselectedCategory = "" }) {
                 </h3>
                 <p className="mt-3 max-w-md text-sm leading-relaxed text-[#FFF8EC]/75">
                   Thank you, <span className="font-bold text-[#FFC928]">{formData.name}</span>. Your business enquiry regarding{" "}
-                  <span className="font-semibold text-[#FF7518]">{formData.category}</span> has been recorded for our corporate team.
+                  <span className="font-semibold text-[#FF7518]">{formData.category}</span> has been emailed to{" "}
+                  <span className="font-medium text-[#FFF8EC]">{TARGET_EMAIL}</span>.
                 </p>
                 <button
                   type="button"
@@ -298,15 +350,40 @@ export default function EnquirySection({ preselectedCategory = "" }) {
                   />
                 </div>
 
+                {submitError && (
+                  <div className="flex flex-col gap-2 rounded-xl border border-[#A81717]/60 bg-[#A81717]/20 p-4 text-xs text-[#FFF8EC]">
+                    <div className="flex items-center gap-2 font-semibold text-[#FFC928]">
+                      <AlertCircle className="h-4 w-4 shrink-0" />
+                      <span>{submitError}</span>
+                    </div>
+                    <a
+                      href={buildMailtoHref()}
+                      className="inline-flex w-fit items-center gap-1.5 font-bold text-[#FF7518] underline underline-offset-4 hover:text-[#FFC928]"
+                    >
+                      Open in Email App ({TARGET_EMAIL})
+                    </a>
+                  </div>
+                )}
+
                 <div className="pt-2">
                   <MagneticButton
                     type="submit"
+                    disabled={isSubmitting}
                     data-cursor="SEND"
-                    className="group relative w-full overflow-hidden rounded-full bg-gradient-to-r from-[#A81717] via-[#FF7518] to-[#FFC928] px-8 py-4 text-sm font-extrabold uppercase tracking-wider text-[#191919] shadow-xl shadow-[#FF7518]/25 hover:shadow-2xl hover:shadow-[#FFC928]/35"
+                    className="group relative w-full overflow-hidden rounded-full bg-gradient-to-r from-[#A81717] via-[#FF7518] to-[#FFC928] px-8 py-4 text-sm font-extrabold uppercase tracking-wider text-[#191919] shadow-xl shadow-[#FF7518]/25 hover:shadow-2xl hover:shadow-[#FFC928]/35 disabled:opacity-65"
                   >
                     <span className="relative z-10 flex items-center justify-center gap-2.5 text-[#FFF8EC] transition-colors group-hover:text-[#191919]">
-                      Send Business Enquiry
-                      <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                      {isSubmitting ? (
+                        <>
+                          Sending Enquiry...
+                          <Loader2 className="h-4 w-4 animate-spin" />
+                        </>
+                      ) : (
+                        <>
+                          Send Business Enquiry
+                          <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
+                        </>
+                      )}
                     </span>
                   </MagneticButton>
                 </div>
