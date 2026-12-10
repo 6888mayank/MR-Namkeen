@@ -40,7 +40,7 @@ export default function Footer({ lenisInstance }) {
         >
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <BrandLogo />
+            <BrandLogo size="lg" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#FFF8EC]/65">
               MR Namkeen Production Pvt. Ltd. is dedicated to manufacturing quality-focused, hygienically crafted ready-to-eat Indian snacks—blending authentic recipes with modern crunch.
             </p>

@@ -86,8 +86,15 @@ export default function App() {
                 initial={{ opacity: 0, scale: 0.92 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.45 }}
-                className="space-y-3"
+                className="flex flex-col items-center space-y-4"
               >
+                <div className="h-28 w-28 overflow-hidden rounded-2xl border border-[#FFC928]/45 bg-[#0E253A] shadow-2xl shadow-[#FFC928]/20">
+                  <img
+                    src="/images/mr-logo.png"
+                    alt="MR Namkeen Logo"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
                 <p className="text-xs font-bold uppercase tracking-[0.35em] text-[#FFC928]">
                   MR Namkeen Production Pvt. Ltd.
                 </p>
